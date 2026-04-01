@@ -4,6 +4,7 @@ import {
   View,
   TextInput,
   Alert,
+  ScrollView,
   TouchableOpacity,
   StyleSheet,
 } from "react-native";
@@ -17,7 +18,7 @@ export default function CreateUserScreen() {
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
   const [location, setLocation] = useState("");
-  const [role, setRole] = useState<"admin" | "executive" | "consumer">("executive");
+  const [role, setRole] = useState<"admin" | "executive" | "cook" | "helper"  | "cashier">("executive");
   const [password, setPassword] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
   const [showPass, setShowPass] = useState(false);
@@ -108,75 +109,76 @@ export default function CreateUserScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>Create User</Text>
+      <ScrollView>
+        <Text style={styles.header}>Create User</Text>
 
-      {/* NAME */}
-      <Text style={styles.label}>Name</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter name"
-        value={name}
-        onChangeText={setName}
-        placeholderTextColor="#7f8c8d"
-      />
-
-      {/* PASSWORD */}
-      <Text style={styles.label}>Password</Text>
-      <View style={styles.passWrapper}>
+        {/* NAME */}
+        <Text style={styles.label}>Name</Text>
         <TextInput
-          style={[styles.input, { flex: 1 }]}
-          placeholder="Enter password"
-          secureTextEntry={!showPass}
-          value={password}
-          onChangeText={setPassword}
+          style={styles.input}
+          placeholder="Enter name"
+          value={name}
+          onChangeText={setName}
           placeholderTextColor="#7f8c8d"
         />
-        <TouchableOpacity onPress={() => setShowPass(!showPass)}>
-          <Text style={styles.showText}>{showPass ? "Hide" : "Show"}</Text>
-        </TouchableOpacity>
-      </View>
 
-      {/* CONFIRM PASSWORD */}
-      <Text style={styles.label}>Confirm Password</Text>
-      <View style={styles.passWrapper}>
+        {/* PASSWORD */}
+        <Text style={styles.label}>Password</Text>
+        <View style={styles.passWrapper}>
+          <TextInput
+            style={[styles.input, { flex: 1 }]}
+            placeholder="Enter password"
+            secureTextEntry={!showPass}
+            value={password}
+            onChangeText={setPassword}
+            placeholderTextColor="#7f8c8d"
+          />
+          <TouchableOpacity onPress={() => setShowPass(!showPass)}>
+            <Text style={styles.showText}>{showPass ? "Hide" : "Show"}</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* CONFIRM PASSWORD */}
+        <Text style={styles.label}>Confirm Password</Text>
+        <View style={styles.passWrapper}>
+          <TextInput
+            style={[styles.input, { flex: 1 }]}
+            placeholder="Re-enter password"
+            secureTextEntry={!showConfirmPass}
+            value={confirmPass}
+            onChangeText={setConfirmPass}
+            placeholderTextColor="#7f8c8d"
+          />
+          <TouchableOpacity onPress={() => setShowConfirmPass(!showConfirmPass)}>
+            <Text style={styles.showText}>{showConfirmPass ? "Hide" : "Show"}</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* MOBILE */}
+        <Text style={styles.label}>Mobile (10 digits)</Text>
         <TextInput
-          style={[styles.input, { flex: 1 }]}
-          placeholder="Re-enter password"
-          secureTextEntry={!showConfirmPass}
-          value={confirmPass}
-          onChangeText={setConfirmPass}
+          style={styles.input}
+          placeholder="Enter mobile number"
+          keyboardType="numeric"
+          maxLength={10}
+          value={mobile}
+          onChangeText={setMobile}
           placeholderTextColor="#7f8c8d"
         />
-        <TouchableOpacity onPress={() => setShowConfirmPass(!showConfirmPass)}>
-          <Text style={styles.showText}>{showConfirmPass ? "Hide" : "Show"}</Text>
-        </TouchableOpacity>
-      </View>
 
-      {/* MOBILE */}
-      <Text style={styles.label}>Mobile (10 digits)</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter mobile number"
-        keyboardType="numeric"
-        maxLength={10}
-        value={mobile}
-        onChangeText={setMobile}
-        placeholderTextColor="#7f8c8d"
-      />
+        {/* LOCATION */}
+        <Text style={styles.label}>Location</Text>
+        <TextInput
+          style={styles.input}
+          placeholder="Enter location"
+          value={location}
+          onChangeText={setLocation}
+          placeholderTextColor="#7f8c8d"
+        />
 
-      {/* LOCATION */}
-      <Text style={styles.label}>Location</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Enter location"
-        value={location}
-        onChangeText={setLocation}
-        placeholderTextColor="#7f8c8d"
-      />
-
-      {/* ROLE DROPDOWN */}
-      <Text style={styles.label}>Role</Text>
-      <View style={styles.dropdown}>
+        {/* ROLE DROPDOWN */}
+        <Text style={styles.label}>Role</Text>
+        <View style={styles.dropdown}>
         <TouchableOpacity onPress={() => setRole("admin")}>
           <Text style={[styles.dropItem, role === "admin" && styles.selected]}>
             Admin
@@ -194,41 +196,64 @@ export default function CreateUserScreen() {
           </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => setRole("consumer")}>
+        <TouchableOpacity onPress={() => setRole("cook")}>
           <Text
             style={[
               styles.dropItem,
-              role === "consumer" && styles.selected,
+              role === "cook" && styles.selected,
             ]}
           >
-            Consumer
+            Cook
           </Text>
         </TouchableOpacity>
-          </View>
-          {showsSalaryField(role) && (
-      <>
-        <Text style={styles.fieldLabel}>
-          Per Day Salary <Text style={{ color: "#b22222" }}>*</Text>
-        </Text>
-        <View style={styles.salaryInputWrapper}>
-          <Text style={styles.rupeeSymbol}>₹</Text>
-          <TextInput
-            placeholder="0"
-            placeholderTextColor="#bbb"
-            value={perDaySalary}
-            onChangeText={setPerDaySalary}
-            keyboardType="decimal-pad"
-            style={styles.salaryInput}
-          />
-          <Text style={styles.perDayLabel}>/day</Text>
+        <TouchableOpacity onPress={() => setRole("helper")}>
+          <Text
+            style={[
+              styles.dropItem,
+              role === "helper" && styles.selected,
+            ]}
+          >
+            Helper
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setRole("cashier")}>
+          <Text
+            style={[
+              styles.dropItem,
+              role === "cashier" && styles.selected,
+            ]}
+          >
+            Cashier
+          </Text>
+        </TouchableOpacity>
         </View>
-        <Text style={styles.salaryHint}>
-          💡 Enter the per working day salary for this {role}.
-        </Text>
-      </>
-    )}
-
-      <Button title="Create User" onPress={onCreate} loading={loading} />
+        {showsSalaryField(role) && (
+          <>
+            <Text style={styles.fieldLabel}>
+              Per Day Salary <Text style={{ color: "#b22222" }}>*</Text>
+            </Text>
+            <View style={styles.salaryInputWrapper}>
+              <Text style={styles.rupeeSymbol}>₹</Text>
+              <TextInput
+                placeholder="0"
+                placeholderTextColor="#bbb"
+                value={perDaySalary}
+                onChangeText={setPerDaySalary}
+                keyboardType="decimal-pad"
+                style={styles.salaryInput}
+              />
+              <Text style={styles.perDayLabel}>/day</Text>
+            </View>
+            <Text style={styles.salaryHint}>
+              💡 Enter the per working day salary for this {role}.
+            </Text>
+            <Button title="Create User" onPress={onCreate} loading={loading} />
+          
+          
+          </>
+        
+        )}
+      </ScrollView> 
     </View>
   );
 }

@@ -1,4 +1,4 @@
-package com.fin.eapp
+package com.vasanthaBhavan
 
 import android.app.Application
 import com.facebook.react.PackageList

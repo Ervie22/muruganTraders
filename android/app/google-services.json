@@ -1,40 +1,21 @@
 {
   "project_info": {
-    "project_number": "123596412371",
-    "project_id": "eapp-88d43",
-    "storage_bucket": "eapp-88d43.firebasestorage.app"
+    "project_number": "805261251695",
+    "project_id": "vasanthabhavan-267ef",
+    "storage_bucket": "vasanthabhavan-267ef.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:123596412371:android:f523a8b1fcfdb3e68ccb26",
+        "mobilesdk_app_id": "1:805261251695:android:5490593883d318d8c0699a",
         "android_client_info": {
-          "package_name": "com.eapp"
+          "package_name": "com.vasanthaBhavan"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDAecss9gxRGNNEtJj_n4uhSWV_y4qX2NQ"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:123596412371:android:8b82a41efa24ad5c8ccb26",
-        "android_client_info": {
-          "package_name": "com.fin.eapp"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyDAecss9gxRGNNEtJj_n4uhSWV_y4qX2NQ"
+          "current_key": "AIzaSyCPkvmSofAqQKB9bPVtg7tSnNOfiFvkpF8"
         }
       ],
       "services": {

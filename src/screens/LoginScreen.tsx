@@ -56,7 +56,7 @@ export default function LoginScreen() {
         >
           {/* 🖼️ App Logo */}
           <Image
-            source={require("../assets/murugan3.png")} // make sure your logo file path is correct
+            source={require("../assets/vblogo.jpg")} // make sure your logo file path is correct
             style={{ width: 200, height: 200, marginBottom: 40 }}
             resizeMode="contain"
           />

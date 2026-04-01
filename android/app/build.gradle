@@ -75,9 +75,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.fin.eapp"
+    namespace "com.vasanthaBhavan"
     defaultConfig {
-        applicationId "com.fin.eapp"
+        applicationId "com.vasanthaBhavan"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

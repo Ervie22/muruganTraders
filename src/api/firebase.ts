@@ -7,12 +7,12 @@ import { getFunctions } from "firebase/functions";
 
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDAecss9gxRGNNEtJj_n4uhSWV_y4qX2NQ",
-  authDomain: "eapp-88d43.firebaseapp.com",
-  projectId: "eapp-88d43",
-  storageBucket: "eapp-88d43.firebasestorage.app",
-  messagingSenderId: "123596412371",
-  appId: "1:123596412371:android:f523a8b1fcfdb3e68ccb26",
+  apiKey: "AIzaSyAdZiElqgz4x7sdBhRFWq7q-SCsVWJOMlM",
+  authDomain: "vasanthabhavan-267ef.firebaseapp.com",
+  projectId: "vasanthabhavan-267ef",
+  storageBucket: "vasanthabhavan-267ef.firebasestorage.app",
+  messagingSenderId: "805261251695",
+  appId: "1:805261251695:web:7a58a9dc746df134c0699a",
 };
 
 // init app only once

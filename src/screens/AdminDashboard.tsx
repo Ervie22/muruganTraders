@@ -1,54 +1,76 @@
 import React from "react";
-import { View,  TouchableOpacity, FlatList, Image } from "react-native";
+import { View, TouchableOpacity, FlatList, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useAuth } from "../auth/useAuth";
-import { useTheme } from "../theme/ThemeProvider";
 import { Text } from "../theme/GlobalText";
+
+// 🌐 Tamil + English bilingual label helper
+const BilingualLabel = ({
+  tamil,
+  english,
+  style,
+}: {
+  tamil: string;
+  english: string;
+  style?: object;
+}) => (
+  <View style={{ alignItems: "center" }}>
+    <Text style={[{ fontSize: 16, fontWeight: "700", color: "#333" }, style]}>
+      {tamil}
+    </Text>
+    <Text style={{ fontSize: 11, color: "#888", fontWeight: "400" }}>
+      {english}
+    </Text>
+  </View>
+);
 
 export default function AdminDashboard() {
   const { profile, signOut } = useAuth();
   const nav = useNavigation();
 
-  // ⚙️ Make sure these images exist in your `assets` folder
-  // Example: src/assets/users.png, src/assets/consumers.png, etc.
   const menuItems = [
     {
       id: "1",
-      title: "Users",
+      tamil: "பயனர்கள்",       // Users
+      english: "Users",
       image: require("../assets/users.jpg"),
       screen: "ManageUser",
     },
     {
-      id: "1",
-      title: "Attendance",
+      id: "2",
+      tamil: "வருகை பதிவு",    // Attendance
+      english: "Attendance",
       image: require("../assets/attendance-mark.png"),
       screen: "UserAttendance",
     },
-   
-    {
-      id: "2",
-      title: "Loans",
-      image: require("../assets/loans.jpg"),
-      screen: "ManageLoan",
-    },
-    {
-      id: "3",
-      title: "Parking",
-      image: require("../assets/parking.png"),
-      screen: "ManageParking",
-    },
-    {
-      id: "4",
-      title: "Parking Summary",
-      image: require("../assets/parking.png"),
-      screen: "ParkingSummary",
-    },
-    {
-      id: "5",
-      title: "Reports",
-      image: require("../assets/report.jpg"),
-      screen: "ManageReport",
-    },
+    // {
+    //   id: "3",
+    //   tamil: "கடன்கள்",       // Loans
+    //   english: "Loans",
+    //   image: require("../assets/loans.jpg"),
+    //   screen: "ManageLoan",
+    // },
+    // {
+    //   id: "4",
+    //   tamil: "வாகன நிறுத்தம்", // Parking
+    //   english: "Parking",
+    //   image: require("../assets/parking.png"),
+    //   screen: "ManageParking",
+    // },
+    // {
+    //   id: "5",
+    //   tamil: "நிறுத்தம் சுருக்கம்", // Parking Summary
+    //   english: "Parking Summary",
+    //   image: require("../assets/parking.png"),
+    //   screen: "ParkingSummary",
+    // },
+    // {
+    //   id: "6",
+    //   tamil: "அறிக்கைகள்",    // Reports
+    //   english: "Reports",
+    //   image: require("../assets/report.jpg"),
+    //   screen: "ManageReport",
+    // },
   ];
 
   const renderItem = ({ item }: any) => (
@@ -78,14 +100,13 @@ export default function AdminDashboard() {
           marginBottom: 8,
         }}
       />
-      <Text style={{ fontSize: 16, fontWeight: "600", color: "#333" }}>
-        {item.title}
-      </Text>
+      <BilingualLabel tamil={item.tamil} english={item.english} />
     </TouchableOpacity>
   );
 
   return (
     <View style={{ flex: 1, padding: 16, backgroundColor: "#fff" }}>
+
       {/* Header with Logout */}
       <View
         style={{
@@ -95,22 +116,52 @@ export default function AdminDashboard() {
           marginBottom: 20,
         }}
       >
-        <Text style={{ fontSize: 22, fontWeight: "700" }}>Admin Dashboard</Text>
-        <TouchableOpacity onPress={signOut}>
+        <View>
+          <Text style={{ fontSize: 22, fontWeight: "700" }}>
+            நிர்வாக பலகை {/* Admin Dashboard */}
+          </Text>
+          <Text style={{ fontSize: 12, color: "#888" }}>Admin Dashboard</Text>
+        </View>
+
+        <TouchableOpacity onPress={signOut} style={{ alignItems: "center" }}>
           <Image
-            source={require("../assets/logout.jpg")} // add a logout icon image
+            source={require("../assets/logout.jpg")}
             style={{ width: 26, height: 26, tintColor: "#d9534f" }}
           />
+          <Text style={{ fontSize: 10, color: "#d9534f", marginTop: 2 }}>
+            வெளியேறு {/* Logout */}
+          </Text>
         </TouchableOpacity>
       </View>
 
       {/* Welcome Section */}
-      <View style={{ marginBottom: 20 }}>
-        <Text style={{ fontSize: 18, fontWeight: "500" }}>
-          Welcome, {profile?.name}
+      <View
+        style={{
+          marginBottom: 20,
+          backgroundColor: "#fef9f0",
+          borderRadius: 10,
+          padding: 14,
+          borderLeftWidth: 4,
+          borderLeftColor: "#f0a500",
+        }}
+      >
+        <Text style={{ fontSize: 18, fontWeight: "600", marginBottom: 4 }}>
+          வணக்கம், {profile?.name}! {/* Welcome */}
         </Text>
-        <Text>Mobile: {profile?.mobile}</Text>
-        <Text>Location: {profile?.location}</Text>
+        <Text style={{ color: "#555", marginBottom: 2 }}>
+          📱 தொலைபேசி / Mobile: {profile?.mobile}
+        </Text>
+        <Text style={{ color: "#555" }}>
+          📍 இடம் / Location: {profile?.location}
+        </Text>
+      </View>
+
+      {/* Section Label */}
+      <View style={{ marginBottom: 10 }}>
+        <Text style={{ fontSize: 16, fontWeight: "700", color: "#333" }}>
+          பிரிவுகள் {/* Sections */}
+        </Text>
+        <Text style={{ fontSize: 12, color: "#999" }}>Sections</Text>
       </View>
 
       {/* Grid Menu */}
